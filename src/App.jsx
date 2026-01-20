@@ -92,8 +92,8 @@ const App = () => {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold text-center">Akram Coding</h1>
-      <div className="flex gap-20 p-10">
-        <div className="w-80">
+      <div className="flex md:flex-row flex-col md:items-start items-center gap-20 md:p-10">
+        <div className="md:w-80 w-full">
           <form className="flex flex-col gap-y-5" onSubmit={edit ? saveEmploye : addEmploye}>
 
             <div className="flex flex-col gap-1">
@@ -157,14 +157,14 @@ const App = () => {
             <>
               <h1 className="text-center text-2xl font-semibold mb-2">Employess</h1>
 
-              <table className="w-full">
+              <table className="w-full text-sm md:text-lg">
 
                 <thead className="text-white">
                   <tr className="bg-indigo-500">
                     <th className="p-2">s/No</th>
                     <th>Name</th>
                     <th>Salary</th>
-                    <th className="">Joining Date</th>
+                    <th className="text-nowrap">Joining Date</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -173,14 +173,15 @@ const App = () => {
                   {
                     createEmp.map((item, index) => (
                       <tr className="text-center bg-gray-200 border-b border-gray-500" key={item.uid}>
-                        <td className="p-3">{index + 1}</td>
-                        <td className="capitalize">{item.fullname}</td>
-                        <td>₹{Number(item.salary).toLocaleString('en-IN')}</td>
-                        <td>{item.date}</td>
+                        <td className="p-3 border-r">{index + 1}</td>
+                        <td className="capitalize text-nowrap border-r p-2">{item.fullname}</td>
+                        <td className="border-r p-2">₹{Number(item.salary).toLocaleString('en-IN')}</td>
+                        <td className="border-r">{item.date}</td>
                         <td>
-                          <div className="flex gap-2 justify-center items-center">
-                            <i title="Edit" className="ri-edit-box-line cursor-pointer bg-green-400 text-white py-1 px-2 rounded-full" onClick={() => editEmploye(item)}></i>
-                            <i title="Delete" className="ri-delete-bin-2-fill cursor-pointer bg-rose-600 text-white py-1 px-2 rounded-full" onClick={() => deleteEmploye(item.uid)}></i>
+                          <div className="flex md:gap-2 gap-1 justify-center items-center p-1">
+                            <i title="Edit" className="ri-edit-box-line cursor-pointer bg-green-400 text-white py-1 px-2 rounded-full md:text-base text-[10px]" onClick={() => editEmploye(item)}></i>
+
+                            <i title="Delete" className="ri-delete-bin-2-fill cursor-pointer bg-rose-600 text-white py-1 px-2 rounded-full md:text-base text-[10px]" onClick={() => deleteEmploye(item.uid)}></i>
                           </div>
                         </td>
                       </tr>
